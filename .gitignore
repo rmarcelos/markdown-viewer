@@ -1,0 +1,16 @@
+node_modules/
+npm-debug.log
+.DS_Store
+desktop.ini
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/settings.json
+.idea/
+.env
+.env.local
+*.log
+dist/
+build/
+out/

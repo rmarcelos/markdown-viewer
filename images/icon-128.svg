@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <!-- Fundo azul arredondado -->
+    <rect width="128" height="128" rx="24" fill="#007bff"/>
+    
+    <!-- Documento branco -->
+    <rect x="16" y="12" width="96" height="104" rx="4" fill="white"/>
+    
+    <!-- Barra de título -->
+    <rect x="16" y="12" width="96" height="16" rx="4" fill="#007bff"/>
+    <text x="64" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="white">MD</text>
+    
+    <!-- Linhas de conteúdo -->
+    <g stroke="#007bff" stroke-width="2" stroke-linecap="round" fill="none">
+        <!-- Heading -->
+        <line x1="28" y1="40" x2="60" y2="40"/>
+        
+        <!-- Bullet points -->
+        <circle cx="28" cy="55" r="1.5"/>
+        <line x1="35" y1="55" x2="75" y2="55"/>
+        
+        <circle cx="28" cy="65" r="1.5"/>
+        <line x1="35" y1="65" x2="75" y2="65"/>
+        
+        <!-- Code block -->
+        <rect x="28" y="75" width="60" height="25" rx="2" fill="none"/>
+        <line x1="32" y1="81" x2="55" y2="81"/>
+        <line x1="32" y1="88" x2="50" y2="88"/>
+        <line x1="32" y1="95" x2="65" y2="95"/>
+    </g>
+</svg>

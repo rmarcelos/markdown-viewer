@@ -1,0 +1,29 @@
+{
+  "name": "markdown-reader-editor",
+  "version": "1.0.0",
+  "description": "Uma extensão do Chrome para ler e editar arquivos Markdown locais",
+  "author": "Ricardo Martins",
+  "license": "MIT",
+  "scripts": {
+    "generate-icons": "node generate-icons.js",
+    "build": "npm run generate-icons"
+  },
+  "devDependencies": {
+    "sharp": "^0.32.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.32.0"
+  },
+  "keywords": [
+    "chrome-extension",
+    "markdown",
+    "editor",
+    "reader",
+    "file-system",
+    "local-files"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rmarcelos/markdown-reader-extension"
+  }
+}
