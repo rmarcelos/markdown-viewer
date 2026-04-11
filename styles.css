@@ -71,8 +71,13 @@ body.dark-mode .header {
 
 .header-right {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     align-items: center;
+}
+
+.icon-group {
+    display: flex;
+    gap: 4px;
 }
 
 /* Main Content */
@@ -304,6 +309,7 @@ body.dark-mode .markdown-editor {
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+    min-height: 34px;
 }
 
 .btn-primary {
@@ -336,10 +342,11 @@ body.dark-mode .markdown-editor {
 .btn-icon {
     padding: 6px 10px;
     min-width: 36px;
+    min-height: 34px;
     background-color: transparent;
     color: var(--light-text);
     border: 1px solid var(--border-color);
-    font-size: 18px;
+    font-size: 14px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -352,6 +359,10 @@ body.dark-mode .btn-icon {
 
 .btn-icon:hover {
     background-color: rgba(0, 123, 255, 0.12);
+}
+
+#reloadFolderBtn {
+    font-size: 18px;
 }
 
 .btn-icon.active {

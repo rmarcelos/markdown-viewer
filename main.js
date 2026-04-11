@@ -25,6 +25,7 @@ class MarkdownApp {
         this.openFolderBtn = document.getElementById("openFolderBtn");
         this.reloadFolderBtn = document.getElementById("reloadFolderBtn");
         this.toggleModeBtn = document.getElementById("toggleModeBtn");
+        this.toggleDarkModeBtn = document.getElementById("toggleDarkModeBtn");
         this.saveBtn = document.getElementById("saveBtn");
 
         // Containers
@@ -55,6 +56,7 @@ class MarkdownApp {
         this.openFolderBtn.addEventListener("click", () => this.handleOpenFolder());
         this.reloadFolderBtn.addEventListener("click", () => this.handleReloadFolder());
         this.toggleModeBtn.addEventListener("click", () => this.toggleEditMode());
+        this.toggleDarkModeBtn.addEventListener("click", () => this.toggleDarkMode());
         this.saveBtn.addEventListener("click", () => this.handleSave());
 
         // Modal de confirmação
@@ -94,6 +96,7 @@ class MarkdownApp {
         const savedMode = localStorage.getItem("darkMode");
         if (savedMode === "true") {
             document.body.classList.add("dark-mode");
+            this.updateDarkModeButton();
         }
 
         // Monitora mudanças de preferência do sistema
@@ -103,6 +106,18 @@ class MarkdownApp {
                     document.body.classList.add("dark-mode");
                 }
             });
+        }
+    }
+
+    /**
+     * Atualiza estado do botão de dark mode
+     */
+    updateDarkModeButton() {
+        if (!this.toggleDarkModeBtn) return;
+        if (document.body.classList.contains("dark-mode")) {
+            this.toggleDarkModeBtn.classList.add("active");
+        } else {
+            this.toggleDarkModeBtn.classList.remove("active");
         }
     }
 
@@ -398,6 +413,7 @@ class MarkdownApp {
     toggleDarkMode() {
         const isDarkMode = document.body.classList.toggle("dark-mode");
         localStorage.setItem("darkMode", isDarkMode);
+        this.updateDarkModeButton();
     }
 }
 
