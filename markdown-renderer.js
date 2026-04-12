@@ -83,6 +83,8 @@ class MarkdownRenderer {
         // Listas não ordenadas
         html = html.replace(/^\* (.*?)$/gm, "<li>$1</li>");
         html = html.replace(/(<li>[\s\S]*?<\/li>)/g, "<ul>$1</ul>");
+        // Remove <ul> e </ul> duplicados consecutivos para evitar quebras de linha entre itens
+        html = html.replace(/<\/ul>\n<ul>/g, "\n");
 
         // Quebra de linha explícita com dois espaços
         html = html.replace(/  \n/g, "<br>\n");

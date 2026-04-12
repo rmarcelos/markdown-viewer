@@ -169,6 +169,56 @@ body.dark-mode .tree-branch {
     border-left-color: rgba(255, 255, 255, 0.12);
 }
 
+.tree-branch-nested {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-left: 2px solid rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode .tree-branch-nested {
+    border-left-color: rgba(255, 255, 255, 0.12);
+}
+
+.folder-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.folder-item {
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    word-break: break-word;
+    user-select: none;
+    background-color: transparent;
+    color: var(--primary-color);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.dark-mode .folder-item {
+    color: #66b3ff;
+}
+
+.folder-item:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+.folder-icon {
+    font-size: 14px;
+    display: inline-block;
+}
+
+.folder-item.collapsed::before {
+    content: " ";
+}
+
 .file-item {
     padding: 8px 12px;
     margin-bottom: 4px;

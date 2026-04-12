@@ -235,25 +235,104 @@ class MarkdownApp {
         rootTitle.textContent = this.folderPath.textContent || "Pasta";
         rootNode.appendChild(rootTitle);
 
-        const branch = document.createElement("div");
-        branch.className = "tree-branch";
-
-        const sortedFiles = files.slice().sort((a, b) => {
-            const nameA = (a.shortName || a.name).toLowerCase();
-            const nameB = (b.shortName || b.name).toLowerCase();
-            return nameA.localeCompare(nameB, "pt-BR", { numeric: true });
-        });
-
-        sortedFiles.forEach((file) => {
-            const fileItem = document.createElement("div");
-            fileItem.className = "file-item tree-item";
-            fileItem.textContent = file.shortName || file.name;
-            fileItem.addEventListener("click", (event) => this.selectFile(file, event));
-            branch.appendChild(fileItem);
-        });
-
+        // Organiza arquivos por estrutura de pastas
+        const fileTree = this._buildFileTree(files);
+        const branch = this._renderFileTree(fileTree);
+        
         rootNode.appendChild(branch);
         this.fileList.appendChild(rootNode);
+    }
+
+    /**
+     * Constrói uma estrutura de árvore a partir dos arquivos
+     * @private
+     */
+    _buildFileTree(files) {
+        const tree = {};
+
+        files.forEach((file) => {
+            const parts = file.name.split("/");
+            let current = tree;
+
+            // Navega/cria a estrutura de pastas
+            for (let i = 0; i < parts.length - 1; i++) {
+                const folder = parts[i];
+                if (!current[folder]) {
+                    current[folder] = {};
+                }
+                current = current[folder];
+            }
+
+            // Adiciona o arquivo no final
+            const fileName = parts[parts.length - 1];
+            current[fileName] = file;
+        });
+
+        return tree;
+    }
+
+    /**
+     * Renderiza a árvore de arquivos em HTML
+     * @private
+     */
+    _renderFileTree(tree, depth = 0) {
+        const branch = document.createElement("div");
+        branch.className = depth === 0 ? "tree-branch" : "tree-branch-nested";
+        branch.style.paddingLeft = depth > 0 ? `${depth * 12}px` : "10px";
+
+        if (depth > 0) {
+            branch.style.borderLeftWidth = "2px";
+            branch.style.borderLeftStyle = "solid";
+            branch.style.borderLeftColor = "rgba(0, 0, 0, 0.08)";
+        }
+
+        // Separa pastas e arquivos
+        const items = Object.entries(tree).sort(([keyA], [keyB]) => {
+            const isFileA = tree[keyA]?.handle !== undefined;
+            const isFileB = tree[keyB]?.handle !== undefined;
+            // Pastas primeiro, depois arquivos
+            if (isFileA !== isFileB) return isFileA ? 1 : -1;
+            return keyA.localeCompare(keyB, "pt-BR", { numeric: true });
+        });
+
+        items.forEach(([key, value]) => {
+            const isFile = value?.handle !== undefined;
+
+            if (isFile) {
+                // É um arquivo
+                const fileItem = document.createElement("div");
+                fileItem.className = "file-item";
+                fileItem.textContent = key;
+                fileItem.style.paddingLeft = "8px";
+                fileItem.addEventListener("click", (event) => this.selectFile(value, event));
+                branch.appendChild(fileItem);
+            } else {
+                // É uma pasta
+                const folderContainer = document.createElement("div");
+                folderContainer.className = "folder-container";
+
+                const folderToggle = document.createElement("div");
+                folderToggle.className = "folder-item";
+                folderToggle.innerHTML = `<span class="folder-icon">📁</span> ${key}`;
+                folderToggle.style.paddingLeft = "8px";
+
+                const subBranch = this._renderFileTree(value, depth + 1);
+                subBranch.style.display = "block";
+
+                folderToggle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const isHidden = subBranch.style.display === "none";
+                    subBranch.style.display = isHidden ? "block" : "none";
+                    folderToggle.classList.toggle("collapsed");
+                });
+
+                folderContainer.appendChild(folderToggle);
+                folderContainer.appendChild(subBranch);
+                branch.appendChild(folderContainer);
+            }
+        });
+
+        return branch;
     }
 
     /**
