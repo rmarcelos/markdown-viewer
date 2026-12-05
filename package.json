@@ -9,10 +9,10 @@
     "build": "npm run generate-icons"
   },
   "devDependencies": {
-    "sharp": "^0.32.0"
+    "sharp": "^0.35.3"
   },
   "optionalDependencies": {
-    "sharp": "^0.32.0"
+    "sharp": "^0.35.3"
   },
   "keywords": [
     "chrome-extension",
